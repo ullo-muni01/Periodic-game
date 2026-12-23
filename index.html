@@ -1,88 +1,87 @@
+Tahole banai **Element Goenda, 2 player**! Ekta kore clue asbe, je age bujhbe shey uttor dibe. Kom clue te parle beshi point, ar bhul hole 1 point kata.
+
+GitHub e `index.html` er **pencil ✏️** chepe, **Ctrl + A** diye purono sob code select korun, nicher code ta paste kore **Commit changes** chapun.
+
+```html
 <!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Periodic Table Game</title>
+<title>Element Goenda</title>
 <style>
-  body { font-family: sans-serif; text-align: center; padding: 20px; background: #eef3f8; color: #14263d; }
-  #symbol { font-size: 80px; margin: 20px; }
-  button { font-size: 18px; margin: 6px; padding: 10px 18px; cursor: pointer; }
-  footer { margin-top: 40px; font-size: 14px; }
+  body { font-family: sans-serif; text-align: center; padding: 16px; background: #14263d; color: white; }
+  button { font-size: 18px; margin: 6px; padding: 12px 18px; border-radius: 10px; cursor: pointer; }
+  li { list-style: none; font-size: 20px; margin: 8px; }
 </style>
 </head>
 <body>
-  <h1>Periodic Table Game</h1>
-  <p id="score"></p>
-  <div id="symbol"></div>
-  <div id="options"></div>
-  <p id="result"></p>
-  <button id="next">Porer proshno</button>
-  <footer>© 2026 MONU. All rights reserved.</footer>
-
+<h1>🕵️ Element Goenda</h1>
+<h2 id="score"></h2>
+<ul id="clues"></ul>
+<button id="more">Aro clue</button>
+<div id="answers"></div>
+<h3 id="msg"></h3>
+<button id="next">Porer rohosso</button>
+<footer>© 2026 Apnar Naam</footer>
 <script>
-  // Format: "Symbol:Naam". Ekhane aro element jog korte parben.
-  const elements = [
-    "H:Hydrogen", "He:Helium", "Li:Lithium", "Be:Beryllium", "B:Boron",
-    "C:Carbon", "N:Nitrogen", "O:Oxygen", "F:Fluorine", "Ne:Neon",
-    "Na:Sodium", "Mg:Magnesium", "Al:Aluminium", "Si:Silicon", "P:Phosphorus",
-    "S:Sulfur", "Cl:Chlorine", "Ar:Argon", "K:Potassium", "Ca:Calcium"
-  ].map(text => {
-    const [symbol, name] = text.split(":");
-    return { symbol, name };
+const list = [
+  ["Oxygen", "Ami ekta gas", "Agun amake chara jole na", "Tumi amake nishshashe nao"],
+  ["Gold", "Ami ekta dhatu", "Amar symbol Au", "Gohona te amar kodor beshi"],
+  ["Sodium", "Ami khub norom dhatu", "Panite porle tero-bero kori", "Khabar lobon e ami achi"],
+  ["Helium", "Ami halka gas", "Ami noble gas", "Belun niye ami ure jai"],
+  ["Iron", "Ami shokto dhatu", "Amar gaye moriche dhore", "Rokter hemoglobin e ami achi"],
+  ["Carbon", "Ami odhatu", "Pencil er shish e ami achi", "Hira ashole ami-i"]
+];
+const $ = id => document.getElementById(id);
+const score = [0, 0];
+let current, shown, done, last;
+
+function showScore() { $("score").textContent = `Player 1: ${score[0]}  |  Player 2: ${score[1]}`; }
+
+function addClue() {
+  if (done || shown >= 3) return;
+  shown++;
+  const li = document.createElement("li");
+  li.textContent = "🔍 " + current[shown];
+  $("clues").appendChild(li);
+}
+
+function newRound() {
+  do { current = list[Math.floor(Math.random() * list.length)]; } while (current === last);
+  last = current; shown = 0; done = false;
+  $("clues").innerHTML = $("answers").innerHTML = $("msg").textContent = "";
+  addClue();
+  [0, 1].forEach(p => {
+    const b = document.createElement("button");
+    b.textContent = `Player ${p + 1}: ami jani!`;
+    b.onclick = () => answer(p);
+    $("answers").appendChild(b);
   });
+}
 
-  const $ = id => document.getElementById(id);
-  let score = 0, total = 0, current;
-
-  function random() {
-    return elements[Math.floor(Math.random() * elements.length)];
+function answer(p) {
+  if (done) return;
+  const a = prompt(`Player ${p + 1}, element er naam (English e):`);
+  if (!a) return;
+  if (a.trim().toLowerCase() === current[0].toLowerCase()) {
+    score[p] += 4 - shown;
+    done = true;
+    $("msg").textContent = `🎉 Player ${p + 1} thik bolechhe!`;
+  } else {
+    score[p]--;
+    $("msg").textContent = "❌ Bhul! 1 point kata.";
   }
+  showScore();
+}
 
-  function showScore() {
-    $("score").textContent = "Score: " + score + " / " + total;
-  }
-
-  function newQuestion() {
-    current = random();
-    $("symbol").textContent = current.symbol;
-    $("result").textContent = "";
-    $("options").innerHTML = "";
-    $("next").hidden = true;
-
-    // 1 ta sothik ar 3 ta bhul option
-    const options = [current];
-    while (options.length < 4) {
-      const e = random();
-      if (!options.includes(e)) options.push(e);
-    }
-    options.sort(() => Math.random() - 0.5);
-
-    options.forEach(option => {
-      const button = document.createElement("button");
-      button.textContent = option.name;
-      button.onclick = () => check(option);
-      $("options").appendChild(button);
-    });
-    showScore();
-  }
-
-  function check(option) {
-    total++;
-    if (option === current) {
-      score++;
-      $("result").textContent = "Sothik!";
-    } else {
-      $("result").textContent = "Bhul! Sothik uttor: " + current.name;
-    }
-    // Ek proshne ek bar-i uttor deya jabe
-    document.querySelectorAll("#options button").forEach(b => b.disabled = true);
-    $("next").hidden = false;
-    showScore();
-  }
-
-  $("next").onclick = newQuestion;
-  newQuestion();
+$("more").onclick = addClue;
+$("next").onclick = newRound;
+showScore();
+newRound();
 </script>
 </body>
 </html>
+```
+
+`list` e ekoi niyome naam ar 3 ta clue likhe nijer moto aro element jog korte parben.
