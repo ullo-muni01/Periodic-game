@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic Table Game</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; background: #eef3f8; color: #14263d; }
+  #symbol { font-size: 80px; margin: 20px; }
+  button { font-size: 18px; margin: 6px; padding: 10px 18px; cursor: pointer; }
+  footer { margin-top: 40px; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>Periodic Table Game</h1>
+  <p id="score"></p>
+  <div id="symbol"></div>
+  <div id="options"></div>
+  <p id="result"></p>
+  <button id="next">Porer proshno</button>
+  <footer>© 2026 Apnar Naam. All rights reserved.</footer>
+
+<script>
+  // Format: "Symbol:Naam". Ekhane aro element jog korte parben.
+  const elements = [
+    "H:Hydrogen", "He:Helium", "Li:Lithium", "Be:Beryllium", "B:Boron",
+    "C:Carbon", "N:Nitrogen", "O:Oxygen", "F:Fluorine", "Ne:Neon",
+    "Na:Sodium", "Mg:Magnesium", "Al:Aluminium", "Si:Silicon", "P:Phosphorus",
+    "S:Sulfur", "Cl:Chlorine", "Ar:Argon", "K:Potassium", "Ca:Calcium"
+  ].map(text => {
+    const [symbol, name] = text.split(":");
+    return { symbol, name };
+  });
+
+  const $ = id => document.getElementById(id);
+  let score = 0, total = 0, current;
+
+  function random() {
+    return elements[Math.floor(Math.random() * elements.length)];
+  }
+
+  function showScore() {
+    $("score").textContent = "Score: " + score + " / " + total;
+  }
+
+  function newQuestion() {
+    current = random();
+    $("symbol").textContent = current.symbol;
+    $("result").textContent = "";
+    $("options").innerHTML = "";
+    $("next").hidden = true;
+
+    // 1 ta sothik ar 3 ta bhul option
+    const options = [current];
+    while (options.length < 4) {
+      const e = random();
+      if (!options.includes(e)) options.push(e);
+    }
+    options.sort(() => Math.random() - 0.5);
+
+    options.forEach(option => {
+      const button = document.createElement("button");
+      button.textContent = option.name;
+      button.onclick = () => check(option);
+      $("options").appendChild(button);
+    });
+    showScore();
+  }
+
+  function check(option) {
+    total++;
+    if (option === current) {
+      score++;
+      $("result").textContent = "Sothik!";
+    } else {
+      $("result").textContent = "Bhul! Sothik uttor: " + current.name;
+    }
+    // Ek proshne ek bar-i uttor deya jabe
+    document.querySelectorAll("#options button").forEach(b => b.disabled = true);
+    $("next").hidden = false;
+    showScore();
+  }
+
+  $("next").onclick = newQuestion;
+  newQuestion();
+</script>
+</body>
+</html>
