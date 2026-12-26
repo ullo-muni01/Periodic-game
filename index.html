@@ -2,78 +2,284 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Element Goenda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Periodic Table</title>
+<meta name="claude:search" content="A Banglish multiple-choice quiz for learning periodic table elements. Each session has 10 elements with questions on symbols, names, atomic numbers and clues. Wrong answers come back until learned.">
 <style>
-  body { font-family: sans-serif; text-align: center; padding: 16px; background: #14263d; color: white; }
-  button { font-size: 18px; margin: 6px; padding: 12px 18px; border-radius: 10px; cursor: pointer; }
-  li { list-style: none; font-size: 20px; margin: 8px; }
+  .scroll { overflow-x: auto; }
+  #table { display: grid; grid-template-columns: repeat(18, 46px); grid-auto-rows: 52px; gap: 2px; width: max-content; }
+  #table button { margin: 0; padding: 0; border: 0; border-radius: 4px; font-size: 9px; line-height: 1.2; }
+  #table b { display: block; font-size: 16px; }
+  #options button.good { background: #7ee08a; opacity: 1; }
+  #options button.bad { background: #ff9d9d; opacity: 1; }
+  #options button { width: 44%; min-height: 52px; }
+  [hidden] { display: none; }
+  :root { box-sizing: border-box; color-scheme: dark; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; font-family: system-ui, sans-serif; text-align: center; background: #14263d; color: #fff; }
+  main { max-width: 480px; margin: auto; padding: 16px; }
+  button, input { font: inherit; font-size: 18px; margin: 5px; padding: 11px 16px; border-radius: 10px; border: 2px solid #8fb4e0; }
+  button { background: #fff; color: #14263d; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  input { background: #0d1a2b; color: #fff; width: 90%; box-sizing: border-box; }
+  #tile { width: 110px; height: 110px; margin: auto; border: 3px solid #ffd166; display: grid; place-content: center; font-size: 48px; font-weight: bold; color: #ffd166; }
+  #clues { padding: 0; min-height: 120px; }
+  li { list-style: none; font-size: 19px; margin: 8px; }
+  li { animation: slide .4s ease-out; }
+  .flip { animation: flip .7s ease; }
+  .shake { animation: shake .4s; }
+  .pop { animation: pop .5s ease; }
+  button:not(:disabled):active { transform: scale(.93); }
+  @keyframes slide { from { opacity: 0; transform: translateX(-30px); } }
+  @keyframes flip { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+  @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+  @keyframes pop { from { transform: scale(.5); opacity: 0; } 70% { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  body { background: radial-gradient(circle at top, #2b4a7a, #0d1a2b 60%) fixed; min-height: 100vh; }
+  main { max-width: 640px; }
+  h1 { font-size: 34px; color: #ffd166; text-shadow: 0 3px 0 #0006; }
+  button { border: 0; box-shadow: 0 4px 0 #0005; font-weight: 600; }
+  .scroll { background: #ffffff12; border-radius: 14px; padding: 8px; }
+  #table button { color: #14263d; box-shadow: none; }
+  #legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; }
+  #legend span { color: #14263d; padding: 3px 8px; border-radius: 20px; }
+  #levels button { display: block; width: 100%; margin: 10px 0; padding: 16px; color: #14263d; }
+  #levels button:nth-child(1) { background: #8ce99a; }
+  #levels button:nth-child(2) { background: #ffd166; }
+  #levels button:nth-child(3) { background: #ff9d9d; }
+  #tile { border-radius: 20px; background: #0d1a2b; box-shadow: 0 0 24px #ffd16666; }
+  #bar { height: 10px; background: #ffffff22; border-radius: 9px; margin-bottom: 18px; overflow: hidden; }
+  #fill { display: block; height: 100%; width: 0; background: #8ce99a; transition: width .4s; }
+  #options { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #options button { width: auto; }
 </style>
 </head>
 <body>
-<h1>🕵️ Element Goenda</h1>
-<h2 id="score"></h2>
-<ul id="clues"></ul>
-<button id="more">Aro clue</button>
-<div id="answers"></div>
-<h3 id="msg"></h3>
-<button id="next">Porer rohosso</button>
-<footer>© 2026 Opereted By Monshuk </footer>
+<main>
+  <h1>🕵️ Peridic Table</h1>
+  <section id="chart">
+    <h2>Porjay sharoni (118 mol)</h2>
+    <p>Upore atomic number, majhe symbol, niche atomic mass. Naam jante ghor-e chapo. Dane-bame scroll koro.</p>
+    <div class="scroll"><div id="table"></div></div>
+    <h3 id="info" aria-live="polite">[ ] mane sobcheye sthayi isotope er mass number</h3>
+    <div id="legend"></div>
+    <h2>Level bachai koro</h2>
+    <div id="levels"></div>
+  </section>
+  <section id="quiz" hidden>
+  <button id="back">📋 Table dekho</button>
+  <h2 id="score"></h2>
+  <div id="bar"><i id="fill"></i></div>
+  <div id="tile">?</div>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <h3 id="msg" aria-live="polite"></h3>
+  <button id="next"></button>
+  </section>
+  <footer>© 2026 Operated By Monshuk</footer>
+</main>
 <script>
 const list = [
-  ["Oxygen", "Ami ekta gas", "Agun amake chara jole na", "Tumi amake nishshashe nao"],
-  ["Gold", "Ami ekta dhatu", "Amar symbol Au", "Gohona te amar kodor beshi"],
-  ["Sodium", "Ami khub norom dhatu", "Panite porle tero-bero kori", "Khabar lobon e ami achi"],
-  ["Helium", "Ami halka gas", "Ami noble gas", "Belun niye ami ure jai"],
-  ["Iron", "Ami shokto dhatu", "Amar gaye moriche dhore", "Rokter hemoglobin e ami achi"],
-  ["Carbon", "Ami odhatu", "Pencil er shish e ami achi", "Hira ashole ami-i"]
+["Hydrogen","H","Ami sobcheye halka element","Panir formula te ami duita","Amar atomic number 1"],
+["Helium","He","Ami ekta noble gas","Belun niye ami ure jai","Amar atomic number 2"],
+["Lithium","Li","Ami sobcheye halka dhatu","Phone er battery te ami thaki","Amar atomic number 3"],
+["Beryllium","Be","Ami halka kintu shokto dhatu","Panna (emerald) pathore ami achi","Amar atomic number 4"],
+["Boron","B","Ami ekta upodhatu","Sohaga (borax) te ami achi","Amar atomic number 5"],
+["Carbon","C","Pencil er shish e ami achi","Hira ashole ami-i","Amar atomic number 6"],
+["Nitrogen","N","Batashe ami sobcheye beshi","Chips er packet e amake bhora hoy","Amar atomic number 7"],
+["Oxygen","O","Agun amake chara jole na","Tumi amake nishshashe nao","Amar atomic number 8"],
+["Fluorine","F","Ami khub bikriyashil gas","Toothpaste e amar jouge thake","Amar atomic number 9"],
+["Neon","Ne","Ami ekta noble gas","Rangin sign board e ami jwoli","Amar atomic number 10"],
+["Sodium","Na","Panite porle tero-bero kori","Khabar lobon e ami achi","Amar atomic number 11"],
+["Magnesium","Mg","Ami ujjwol sada alo diye juli","Gacher chlorophyll er majhe ami","Amar atomic number 12"],
+["Aluminium","Al","Ami halka dhatu","Foil paper amake diye toiri","Amar atomic number 13"],
+["Silicon","Si","Bali te ami achi","Computer chip amake diye hoy","Amar atomic number 14"],
+["Phosphorus","P","Haar ar DNA te ami achi","Diyashlai box er gaye ami thaki","Amar atomic number 15"],
+["Sulfur","S","Ami holud odhatu","Agneyagirir pashe amake pabe","Amar atomic number 16"],
+["Chlorine","Cl","Ami holdete-sobuj gas","Pani jibanumukto kori","Amar atomic number 17"],
+["Argon","Ar","Ami ekta noble gas","Bulb er bhitore amake bhora hoy","Amar atomic number 18"],
+["Potassium","K","Ami norom dhatu","Kola te amake pabe","Amar atomic number 19"],
+["Calcium","Ca","Dudh e amake pabe","Haar ar daat shokto kori","Amar atomic number 20"],
+["Scandium","Sc","Ami halka, durlov dhatu","Aluminium er sathe mishe cycle frame shokto kori","Amar atomic number 21"],
+["Titanium","Ti","Ami halka o khub shokto","Haar jora lagate implant e ami","Amar atomic number 22"],
+["Vanadium","V","Amar naam ek debir naam theke","Ispat ke shokto korte amake mishay","Amar atomic number 23"],
+["Chromium","Cr","Chokchoke proleep dite ami lagi","Chuni (ruby) ke lal kori","Amar atomic number 24"],
+["Manganese","Mn","Ami ispat e mishi","Dry cell battery te amar oxide thake","Amar atomic number 25"],
+["Iron","Fe","Amar gaye moriche dhore","Rokter hemoglobin e ami achi","Amar atomic number 26"],
+["Cobalt","Co","Kaach ke gaaro neel kori","Vitamin B12 er majhe ami","Amar atomic number 27"],
+["Nickel","Ni","Ami rupali shokto dhatu","Onek coin e amake mishano hoy","Amar atomic number 28"],
+["Copper","Cu","Ami lalche dhatu","Bidyuter taar amake diye hoy","Amar atomic number 29"],
+["Zinc","Zn","Lohay proleep diye moriche thekai","Diarrhoea hole amar tablet dey","Amar atomic number 30"],
+["Silver","Ag","Bidyut poribohone ami sera","Rupar gohona mane ami","Amar atomic number 47"],
+["Gold","Au","Amar rong holud","Gohona te amar kodor beshi","Amar atomic number 79"],
+["Mercury","Hg","Ghorer tapmatray ami torol dhatu","Purono thermometer e ami thaki","Amar atomic number 80"]
 ];
 const $ = id => document.getElementById(id);
-const score = [0, 0];
-let current, shown, done, last;
+const levels = [
+  { name: "Level 1 (Easy)", from: 0, to: 15, types: [0, 1] },
+  { name: "Level 2 (Medium)", from: 0, to: 30, types: [2, 4, 5, 6] },
+  { name: "Level 3 (Hard)", from: 0, to: 33, types: [0, 1, 2, 3, 4, 5, 6] }
+];
+let queue, cur, total, right, done, level = 0, pool, qtype;
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem("goendaMarks")) || {}; } catch (e) {}
 
-function showScore() { $("score").textContent = `Player 1: ${score[0]}  |  Player 2: ${score[1]}`; }
-
-function addClue() {
-  if (done || shown >= 3) return;
-  shown++;
-  const li = document.createElement("li");
-  li.textContent = "🔍 " + current[shown];
-  $("clues").appendChild(li);
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
 
-function newRound() {
-  do { current = list[Math.floor(Math.random() * list.length)]; } while (current === last);
-  last = current; shown = 0; done = false;
-  $("clues").innerHTML = $("answers").innerHTML = $("msg").textContent = "";
-  addClue();
-  [0, 1].forEach(p => {
+function play(id, name) {
+  const el = $(id);
+  el.classList.remove("flip", "shake", "pop");
+  void el.offsetWidth;
+  el.classList.add(name);
+}
+
+const num = e => e[4].split(" ").pop();
+const mass = e => M[num(e) - 1];
+const types = [
+  { q: e => `${e[1]} kon element er symbol?`, a: e => e[0], tile: e => e[1] },
+  { q: e => `${e[0]} er symbol ki?`, a: e => e[1], tile: () => "?" },
+  { q: e => `Atomic number ${num(e)} kon element?`, a: e => e[0], tile: e => num(e) },
+  { q: e => `🔍 ${e[2]}. ${e[3]}. Ami ke?`, a: e => e[0], tile: () => "?" },
+  { q: e => `${e[0]} er atomic number koto?`, a: num, tile: e => e[1] },
+  { q: e => `${e[0]} er atomic mass koto?`, a: mass, tile: e => e[1] },
+  { q: e => `Atomic mass ${mass(e)} kon element er?`, a: e => e[1], tile: () => "?" }
+];
+
+function start() {
+  pool = list.slice(levels[level].from, levels[level].to);
+  queue = shuffle([...pool]).sort((a, b) => !!marks[b[0]] - !!marks[a[0]]).slice(0, 15);
+  total = queue.length; right = 0;
+  $("fill").style.width = "0";
+  newQuestion();
+}
+
+function newQuestion() {
+  cur = queue.shift();
+  const allowed = levels[level].types, old = marks[cur[0]];
+  qtype = old && allowed.includes(old.type) ? old.type : allowed[Math.floor(Math.random() * allowed.length)];
+  const t = types[qtype];
+  done = false;
+  $("score").textContent = `${levels[level].name}: ${right} / ${total}`;
+  $("tile").textContent = t.tile(cur);
+  $("question").textContent = t.q(cur);
+  $("options").textContent = $("msg").textContent = "";
+  $("next").hidden = true;
+  shuffle([cur, ...shuffle(pool.filter(e => e !== cur)).slice(0, 3)]).forEach(e => {
     const b = document.createElement("button");
-    b.textContent = `Player ${p + 1}: ami jani!`;
-    b.onclick = () => answer(p);
-    $("answers").appendChild(b);
+    b.textContent = t.a(e);
+    b.dataset.right = e === cur;
+    b.onclick = () => answer(b);
+    $("options").appendChild(b);
+  });
+  if (old) $("msg").textContent = `🔖 Eta age bhul hoyechhilo. Tomar bhul uttor chhilo: ${old.pick}`;
+  play("tile", "pop");
+}
+
+function answer(btn) {
+  if (done) return;
+  done = true;
+  const ok = btn.dataset.right === "true";
+  [...$("options").children].forEach(b => {
+    b.disabled = true;
+    if (b.dataset.right === "true") b.className = "good";
+  });
+  if (ok) right++;
+  else { btn.className = "bad"; queue.splice(3, 0, cur); }
+  if (ok) delete marks[cur[0]];
+  else marks[cur[0]] = { type: qtype, pick: btn.textContent };
+  try { localStorage.setItem("goendaMarks", JSON.stringify(marks)); } catch (e) {}
+  $("score").textContent = `${levels[level].name}: ${right} / ${total}`;
+  $("tile").textContent = cur[1];
+  $("msg").textContent = `${ok ? "✅ Thik!" : "❌ Bhul, eta abar asbe."} ${cur[0]} (${cur[1]}), atomic number ${num(cur)}, mass ${mass(cur)}. ${cur[2]}.`;
+  $("fill").style.width = `${right / total * 100}%`;
+  if (!queue.length) {
+    cleared = Math.max(cleared, level + 1);
+    try { localStorage.setItem("goendaCleared", cleared); } catch (e) {}
+  }
+  $("next").hidden = false;
+  $("next").textContent = queue.length ? "Porer proshno" : level < 2 ? `🏆 Level ${level + 1} shesh! Level ${level + 2} e jao` : "🏆 Sob level shesh! Abar khelo";
+  play("tile", "flip");
+  play("msg", ok ? "pop" : "shake");
+}
+
+$("next").onclick = () => {
+  if (queue.length) return newQuestion();
+  level = (level + 1) % levels.length;
+  start();
+};
+const S = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const M = "1.008 4.003 6.94 9.012 10.81 12.011 14.007 15.999 18.998 20.180 22.990 24.305 26.982 28.085 30.974 32.06 35.45 39.95 39.098 40.078 44.956 47.867 50.942 51.996 54.938 55.845 58.933 58.693 63.546 65.38 69.723 72.630 74.922 78.971 79.904 83.798 85.468 87.62 88.906 91.224 92.906 95.95 [97] 101.07 102.91 106.42 107.87 112.41 114.82 118.71 121.76 127.60 126.90 131.29 132.91 137.33 138.91 140.12 140.91 144.24 [145] 150.36 151.96 157.25 158.93 162.50 164.93 167.26 168.93 173.05 174.97 178.49 180.95 183.84 186.21 190.23 192.22 195.08 196.97 200.59 204.38 207.2 208.98 [209] [210] [222] [223] [226] [227] 232.04 231.04 238.03 [237] [244] [243] [247] [247] [251] [252] [257] [258] [259] [266] [267] [268] [269] [270] [269] [278] [281] [282] [285] [286] [289] [290] [293] [294] [294]".split(" ");
+const N = "Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson".split(" ");
+
+function place(z) {
+  if (z === 1) return [1, 1];
+  if (z === 2) return [1, 18];
+  if (z <= 18) { const r = z <= 10 ? 2 : 3, i = z - (r === 2 ? 2 : 10); return [r, i <= 2 ? i : i + 10]; }
+  if (z <= 54) return z <= 36 ? [4, z - 18] : [5, z - 36];
+  if (z <= 56) return [6, z - 54];
+  if (z <= 71) return [8, z - 54];
+  if (z <= 86) return [6, z - 68];
+  if (z <= 88) return [7, z - 86];
+  if (z <= 103) return [9, z - 86];
+  return [7, z - 100];
+}
+
+S.forEach((sym, i) => {
+  const b = document.createElement("button"), [r, c] = place(i + 1);
+  b.innerHTML = `${i + 1}<b>${sym}</b>${M[i]}`;
+  b.style.gridArea = `${r} / ${c}`;
+  b.onclick = () => $("info").textContent = `${i + 1}. ${N[i]} (${sym}), atomic mass ${M[i]}`;
+  $("table").appendChild(b);
+});
+let cleared = 0;
+try { cleared = Number(localStorage.getItem("goendaCleared")) || 0; } catch (e) {}
+
+const kinds = [
+  ["Alkali metal", "#ff8787", [3,11,19,37,55,87]],
+  ["Alkaline earth", "#ffc078", [4,12,20,38,56,88]],
+  ["Transition metal", "#ffe066", []],
+  ["Onnyo dhatu", "#96f2d7", [13,31,49,50,81,82,83,84,113,114,115,116]],
+  ["Metalloid", "#c0eb75", [5,14,32,33,51,52]],
+  ["Odhatu", "#8ce99a", [1,6,7,8,15,16,34]],
+  ["Halogen", "#74c0fc", [9,17,35,53,85,117]],
+  ["Noble gas", "#d0bfff", [2,10,18,36,54,86,118]],
+  ["Lanthanide", "#faa2c1", []],
+  ["Actinide", "#eebefa", []]
+];
+[...$("table").children].forEach((b, i) => {
+  const z = i + 1;
+  const k = z >= 57 && z <= 71 ? 8 : z >= 89 && z <= 103 ? 9 : kinds.findIndex(x => x[2].includes(z));
+  b.style.background = kinds[k < 0 ? 2 : k][1];
+});
+kinds.forEach(([name, color]) => {
+  const t = document.createElement("span");
+  t.textContent = name;
+  t.style.background = color;
+  $("legend").appendChild(t);
+});
+
+function showLevels() {
+  [...$("table").children].forEach(b => b.style.outline = "");
+  list.filter(e => marks[e[0]]).forEach(e => $("table").children[num(e) - 1].style.outline = "3px solid #ff2d2d");
+  $("levels").textContent = "";
+  levels.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.disabled = i > cleared;
+    b.textContent = `${i > cleared ? "🔒" : i < cleared ? "✅" : "▶️"} ${l.name}`;
+    b.onclick = () => {
+      $("chart").hidden = true; $("quiz").hidden = false;
+      if (!cur || level !== i || (done && !queue.length)) { level = i; start(); }
+    };
+    $("levels").appendChild(b);
   });
 }
-
-function answer(p) {
-  if (done) return;
-  const a = prompt(`Player ${p + 1}, element er naam (English e):`);
-  if (!a) return;
-  if (a.trim().toLowerCase() === current[0].toLowerCase()) {
-    score[p] += 4 - shown;
-    done = true;
-    $("msg").textContent = `🎉 Player ${p + 1} thik bolechhe!`;
-  } else {
-    score[p]--;
-    $("msg").textContent = "❌ Bhul! 1 point kata.";
-  }
-  showScore();
-}
-
-$("more").onclick = addClue;
-$("next").onclick = newRound;
-showScore();
-newRound();
+$("back").onclick = () => { $("chart").hidden = false; $("quiz").hidden = true; showLevels(); };
+showLevels();
 </script>
 </body>
 </html>
