@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Periodic Table</title>
+<title>মৌল গোয়েন্দা</title>
 <meta name="claude:search" content="A Banglish multiple-choice quiz for learning periodic table elements. Each session has 10 elements with questions on symbols, names, atomic numbers and clues. Wrong answers come back until learned.">
 <style>
   .scroll { overflow-x: auto; }
@@ -55,18 +55,18 @@
 </head>
 <body>
 <main>
-  <h1>🕵️ Peridic Table</h1>
+  <h1>🕵️ PERIODIC TABLE</h1>
   <section id="chart">
-    <h2>Porjay sharoni (118 mol)</h2>
-    <p>Upore atomic number, majhe symbol, niche atomic mass. Naam jante ghor-e chapo. Dane-bame scroll koro.</p>
+    <h2>পর্যায় সারণি (১১৮টি মৌল)</h2>
+    <p>উপরে পারমাণবিক সংখ্যা, মাঝে প্রতীক, নিচে পারমাণবিক ভর। নাম জানতে ঘরে চাপো। ডানে-বামে স্ক্রল করো।</p>
     <div class="scroll"><div id="table"></div></div>
-    <h3 id="info" aria-live="polite">[ ] mane sobcheye sthayi isotope er mass number</h3>
+    <h3 id="info" aria-live="polite">[ ] মানে সবচেয়ে স্থায়ী আইসোটোপের ভর সংখ্যা</h3>
     <div id="legend"></div>
-    <h2>Level bachai koro</h2>
+    <h2>Choose Level</h2>
     <div id="levels"></div>
   </section>
   <section id="quiz" hidden>
-  <button id="back">📋 Table dekho</button>
+  <button id="back">📋 সারণি দেখো</button>
   <h2 id="score"></h2>
   <div id="bar"><i id="fill"></i></div>
   <div id="tile">?</div>
@@ -79,39 +79,39 @@
 </main>
 <script>
 const list = [
-["Hydrogen","H","Ami sobcheye halka element","Panir formula te ami duita","Amar atomic number 1"],
-["Helium","He","Ami ekta noble gas","Belun niye ami ure jai","Amar atomic number 2"],
-["Lithium","Li","Ami sobcheye halka dhatu","Phone er battery te ami thaki","Amar atomic number 3"],
-["Beryllium","Be","Ami halka kintu shokto dhatu","Panna (emerald) pathore ami achi","Amar atomic number 4"],
-["Boron","B","Ami ekta upodhatu","Sohaga (borax) te ami achi","Amar atomic number 5"],
-["Carbon","C","Pencil er shish e ami achi","Hira ashole ami-i","Amar atomic number 6"],
-["Nitrogen","N","Batashe ami sobcheye beshi","Chips er packet e amake bhora hoy","Amar atomic number 7"],
-["Oxygen","O","Agun amake chara jole na","Tumi amake nishshashe nao","Amar atomic number 8"],
-["Fluorine","F","Ami khub bikriyashil gas","Toothpaste e amar jouge thake","Amar atomic number 9"],
-["Neon","Ne","Ami ekta noble gas","Rangin sign board e ami jwoli","Amar atomic number 10"],
-["Sodium","Na","Panite porle tero-bero kori","Khabar lobon e ami achi","Amar atomic number 11"],
-["Magnesium","Mg","Ami ujjwol sada alo diye juli","Gacher chlorophyll er majhe ami","Amar atomic number 12"],
-["Aluminium","Al","Ami halka dhatu","Foil paper amake diye toiri","Amar atomic number 13"],
-["Silicon","Si","Bali te ami achi","Computer chip amake diye hoy","Amar atomic number 14"],
-["Phosphorus","P","Haar ar DNA te ami achi","Diyashlai box er gaye ami thaki","Amar atomic number 15"],
-["Sulfur","S","Ami holud odhatu","Agneyagirir pashe amake pabe","Amar atomic number 16"],
-["Chlorine","Cl","Ami holdete-sobuj gas","Pani jibanumukto kori","Amar atomic number 17"],
-["Argon","Ar","Ami ekta noble gas","Bulb er bhitore amake bhora hoy","Amar atomic number 18"],
-["Potassium","K","Ami norom dhatu","Kola te amake pabe","Amar atomic number 19"],
-["Calcium","Ca","Dudh e amake pabe","Haar ar daat shokto kori","Amar atomic number 20"],
-["Scandium","Sc","Ami halka, durlov dhatu","Aluminium er sathe mishe cycle frame shokto kori","Amar atomic number 21"],
-["Titanium","Ti","Ami halka o khub shokto","Haar jora lagate implant e ami","Amar atomic number 22"],
-["Vanadium","V","Amar naam ek debir naam theke","Ispat ke shokto korte amake mishay","Amar atomic number 23"],
-["Chromium","Cr","Chokchoke proleep dite ami lagi","Chuni (ruby) ke lal kori","Amar atomic number 24"],
-["Manganese","Mn","Ami ispat e mishi","Dry cell battery te amar oxide thake","Amar atomic number 25"],
-["Iron","Fe","Amar gaye moriche dhore","Rokter hemoglobin e ami achi","Amar atomic number 26"],
-["Cobalt","Co","Kaach ke gaaro neel kori","Vitamin B12 er majhe ami","Amar atomic number 27"],
-["Nickel","Ni","Ami rupali shokto dhatu","Onek coin e amake mishano hoy","Amar atomic number 28"],
-["Copper","Cu","Ami lalche dhatu","Bidyuter taar amake diye hoy","Amar atomic number 29"],
-["Zinc","Zn","Lohay proleep diye moriche thekai","Diarrhoea hole amar tablet dey","Amar atomic number 30"],
-["Silver","Ag","Bidyut poribohone ami sera","Rupar gohona mane ami","Amar atomic number 47"],
-["Gold","Au","Amar rong holud","Gohona te amar kodor beshi","Amar atomic number 79"],
-["Mercury","Hg","Ghorer tapmatray ami torol dhatu","Purono thermometer e ami thaki","Amar atomic number 80"]
+["Hydrogen","H","আমি সবচেয়ে হালকা মৌল","পানির সংকেতে আমি দুইটা","আমার পারমাণবিক সংখ্যা 1"],
+["Helium","He","আমি একটা নিষ্ক্রিয় গ্যাস","বেলুন নিয়ে আমি উড়ে যাই","আমার পারমাণবিক সংখ্যা 2"],
+["Lithium","Li","আমি সবচেয়ে হালকা ধাতু","ফোনের ব্যাটারিতে আমি থাকি","আমার পারমাণবিক সংখ্যা 3"],
+["Beryllium","Be","আমি হালকা কিন্তু শক্ত ধাতু","পান্না পাথরে আমি আছি","আমার পারমাণবিক সংখ্যা 4"],
+["Boron","B","আমি একটা অপধাতু","সোহাগায় আমি আছি","আমার পারমাণবিক সংখ্যা 5"],
+["Carbon","C","পেন্সিলের শিসে আমি আছি","হীরা আসলে আমিই","আমার পারমাণবিক সংখ্যা 6"],
+["Nitrogen","N","বাতাসে আমি সবচেয়ে বেশি","চিপসের প্যাকেটে আমাকে ভরা হয়","আমার পারমাণবিক সংখ্যা 7"],
+["Oxygen","O","আমাকে ছাড়া আগুন জ্বলে না","তুমি আমাকে নিঃশ্বাসে নাও","আমার পারমাণবিক সংখ্যা 8"],
+["Fluorine","F","আমি খুব বিক্রিয়াশীল গ্যাস","টুথপেস্টে আমার যৌগ থাকে","আমার পারমাণবিক সংখ্যা 9"],
+["Neon","Ne","আমি একটা নিষ্ক্রিয় গ্যাস","রঙিন সাইনবোর্ডে আমি জ্বলি","আমার পারমাণবিক সংখ্যা 10"],
+["Sodium","Na","পানিতে পড়লে ছুটোছুটি করি","খাবার লবণে আমি আছি","আমার পারমাণবিক সংখ্যা 11"],
+["Magnesium","Mg","আমি উজ্জ্বল সাদা আলো দিয়ে জ্বলি","ক্লোরোফিলের মাঝে আমি","আমার পারমাণবিক সংখ্যা 12"],
+["Aluminium","Al","আমি হালকা ধাতু","ফয়েল পেপার আমাকে দিয়ে তৈরি","আমার পারমাণবিক সংখ্যা 13"],
+["Silicon","Si","বালিতে আমি আছি","কম্পিউটার চিপ আমাকে দিয়ে হয়","আমার পারমাণবিক সংখ্যা 14"],
+["Phosphorus","P","হাড় আর DNA-তে আমি আছি","দিয়াশলাই বাক্সের গায়ে আমি থাকি","আমার পারমাণবিক সংখ্যা 15"],
+["Sulfur","S","আমি হলুদ অধাতু","আগ্নেয়গিরির পাশে আমাকে পাবে","আমার পারমাণবিক সংখ্যা 16"],
+["Chlorine","Cl","আমি হলদে-সবুজ গ্যাস","পানি জীবাণুমুক্ত করি","আমার পারমাণবিক সংখ্যা 17"],
+["Argon","Ar","আমি একটা নিষ্ক্রিয় গ্যাস","বাল্বের ভেতরে আমাকে ভরা হয়","আমার পারমাণবিক সংখ্যা 18"],
+["Potassium","K","আমি নরম ধাতু","কলায় আমাকে পাবে","আমার পারমাণবিক সংখ্যা 19"],
+["Calcium","Ca","দুধে আমাকে পাবে","হাড় আর দাঁত শক্ত করি","আমার পারমাণবিক সংখ্যা 20"],
+["Scandium","Sc","আমি হালকা, দুর্লভ ধাতু","অ্যালুমিনিয়ামে মিশে সাইকেলের ফ্রেম শক্ত করি","আমার পারমাণবিক সংখ্যা 21"],
+["Titanium","Ti","আমি হালকা ও খুব শক্ত","ভাঙা হাড়ের ইমপ্লান্টে আমি","আমার পারমাণবিক সংখ্যা 22"],
+["Vanadium","V","আমার নাম এক দেবীর নাম থেকে","ইস্পাত শক্ত করতে আমাকে মেশায়","আমার পারমাণবিক সংখ্যা 23"],
+["Chromium","Cr","চকচকে প্রলেপ দিতে আমি লাগি","চুনি পাথরকে লাল করি","আমার পারমাণবিক সংখ্যা 24"],
+["Manganese","Mn","আমি ইস্পাতে মিশি","ড্রাই সেলে আমার অক্সাইড থাকে","আমার পারমাণবিক সংখ্যা 25"],
+["Iron","Fe","আমার গায়ে মরিচা ধরে","রক্তের হিমোগ্লোবিনে আমি আছি","আমার পারমাণবিক সংখ্যা 26"],
+["Cobalt","Co","কাচকে গাঢ় নীল করি","ভিটামিন B12-এর মাঝে আমি","আমার পারমাণবিক সংখ্যা 27"],
+["Nickel","Ni","আমি রুপালি শক্ত ধাতু","অনেক কয়েনে আমাকে মেশানো হয়","আমার পারমাণবিক সংখ্যা 28"],
+["Copper","Cu","আমি লালচে ধাতু","বিদ্যুতের তার আমাকে দিয়ে হয়","আমার পারমাণবিক সংখ্যা 29"],
+["Zinc","Zn","লোহায় প্রলেপ দিয়ে মরিচা ঠেকাই","ডায়রিয়া হলে আমার ট্যাবলেট দেয়","আমার পারমাণবিক সংখ্যা 30"],
+["Silver","Ag","বিদ্যুৎ পরিবহনে আমি সেরা","রুপার গয়না মানেই আমি","আমার পারমাণবিক সংখ্যা 47"],
+["Gold","Au","আমার রং হলুদ","গয়নায় আমার কদর বেশি","আমার পারমাণবিক সংখ্যা 79"],
+["Mercury","Hg","ঘরের তাপমাত্রায় আমি তরল ধাতু","পুরোনো থার্মোমিটারে আমি থাকি","আমার পারমাণবিক সংখ্যা 80"]
 ];
 const $ = id => document.getElementById(id);
 const levels = [
@@ -141,13 +141,13 @@ function play(id, name) {
 const num = e => e[4].split(" ").pop();
 const mass = e => M[num(e) - 1];
 const types = [
-  { q: e => `${e[1]} kon element er symbol?`, a: e => e[0], tile: e => e[1] },
-  { q: e => `${e[0]} er symbol ki?`, a: e => e[1], tile: () => "?" },
-  { q: e => `Atomic number ${num(e)} kon element?`, a: e => e[0], tile: e => num(e) },
-  { q: e => `🔍 ${e[2]}. ${e[3]}. Ami ke?`, a: e => e[0], tile: () => "?" },
-  { q: e => `${e[0]} er atomic number koto?`, a: num, tile: e => e[1] },
-  { q: e => `${e[0]} er atomic mass koto?`, a: mass, tile: e => e[1] },
-  { q: e => `Atomic mass ${mass(e)} kon element er?`, a: e => e[1], tile: () => "?" }
+  { q: e => `${e[1]} কোন মৌলের প্রতীক?`, a: e => e[0], tile: e => e[1] },
+  { q: e => `${e[0]}-এর প্রতীক কী?`, a: e => e[1], tile: () => "?" },
+  { q: e => `পারমাণবিক সংখ্যা ${num(e)} কোন মৌলের?`, a: e => e[0], tile: e => num(e) },
+  { q: e => `🔍 ${e[2]}। ${e[3]}। আমি কে?`, a: e => e[0], tile: () => "?" },
+  { q: e => `${e[0]}-এর পারমাণবিক সংখ্যা কত?`, a: num, tile: e => e[1] },
+  { q: e => `${e[0]}-এর পারমাণবিক ভর কত?`, a: mass, tile: e => e[1] },
+  { q: e => `পারমাণবিক ভর ${mass(e)} কোন মৌলের?`, a: e => e[1], tile: () => "?" }
 ];
 
 function start() {
@@ -176,7 +176,7 @@ function newQuestion() {
     b.onclick = () => answer(b);
     $("options").appendChild(b);
   });
-  if (old) $("msg").textContent = `🔖 Eta age bhul hoyechhilo. Tomar bhul uttor chhilo: ${old.pick}`;
+  if (old) $("msg").textContent = `🔖 এটা আগে ভুল হয়েছিল। তোমার ভুল উত্তর ছিল: ${old.pick}`;
   play("tile", "pop");
 }
 
@@ -195,14 +195,14 @@ function answer(btn) {
   try { localStorage.setItem("goendaMarks", JSON.stringify(marks)); } catch (e) {}
   $("score").textContent = `${levels[level].name}: ${right} / ${total}`;
   $("tile").textContent = cur[1];
-  $("msg").textContent = `${ok ? "✅ Thik!" : "❌ Bhul, eta abar asbe."} ${cur[0]} (${cur[1]}), atomic number ${num(cur)}, mass ${mass(cur)}. ${cur[2]}.`;
+  $("msg").textContent = `${ok ? "✅ ঠিক!" : "❌ ভুল, গাধার বাচ্চা Gwk Gwk খাও।"} ${cur[0]} (${cur[1]}), পারমাণবিক সংখ্যা ${num(cur)}, ভর ${mass(cur)}। ${cur[2]}।`;
   $("fill").style.width = `${right / total * 100}%`;
   if (!queue.length) {
     cleared = Math.max(cleared, level + 1);
     try { localStorage.setItem("goendaCleared", cleared); } catch (e) {}
   }
   $("next").hidden = false;
-  $("next").textContent = queue.length ? "Porer proshno" : level < 2 ? `🏆 Level ${level + 1} shesh! Level ${level + 2} e jao` : "🏆 Sob level shesh! Abar khelo";
+  $("next").textContent = queue.length ? "Next Question" : level < 2 ? `🏆 Level ${level + 1} শেষ! Level ${level + 2}-এ যাও` : "🏆 সব লেভেল শেষ! আবার খেলো";
   play("tile", "flip");
   play("msg", ok ? "pop" : "shake");
 }
@@ -233,23 +233,23 @@ S.forEach((sym, i) => {
   const b = document.createElement("button"), [r, c] = place(i + 1);
   b.innerHTML = `${i + 1}<b>${sym}</b>${M[i]}`;
   b.style.gridArea = `${r} / ${c}`;
-  b.onclick = () => $("info").textContent = `${i + 1}. ${N[i]} (${sym}), atomic mass ${M[i]}`;
+  b.onclick = () => $("info").textContent = `${i + 1}. ${N[i]} (${sym}), পারমাণবিক ভর ${M[i]}`;
   $("table").appendChild(b);
 });
 let cleared = 0;
 try { cleared = Number(localStorage.getItem("goendaCleared")) || 0; } catch (e) {}
 
 const kinds = [
-  ["Alkali metal", "#ff8787", [3,11,19,37,55,87]],
-  ["Alkaline earth", "#ffc078", [4,12,20,38,56,88]],
-  ["Transition metal", "#ffe066", []],
-  ["Onnyo dhatu", "#96f2d7", [13,31,49,50,81,82,83,84,113,114,115,116]],
-  ["Metalloid", "#c0eb75", [5,14,32,33,51,52]],
-  ["Odhatu", "#8ce99a", [1,6,7,8,15,16,34]],
-  ["Halogen", "#74c0fc", [9,17,35,53,85,117]],
-  ["Noble gas", "#d0bfff", [2,10,18,36,54,86,118]],
-  ["Lanthanide", "#faa2c1", []],
-  ["Actinide", "#eebefa", []]
+  ["ক্ষার ধাতু", "#ff8787", [3,11,19,37,55,87]],
+  ["মৃৎক্ষার ধাতু", "#ffc078", [4,12,20,38,56,88]],
+  ["অবস্থান্তর ধাতু", "#ffe066", []],
+  ["অন্যান্য ধাতু", "#96f2d7", [13,31,49,50,81,82,83,84,113,114,115,116]],
+  ["অপধাতু", "#c0eb75", [5,14,32,33,51,52]],
+  ["অধাতু", "#8ce99a", [1,6,7,8,15,16,34]],
+  ["হ্যালোজেন", "#74c0fc", [9,17,35,53,85,117]],
+  ["নিষ্ক্রিয় গ্যাস", "#d0bfff", [2,10,18,36,54,86,118]],
+  ["ল্যান্থানাইড", "#faa2c1", []],
+  ["অ্যাকটিনাইড", "#eebefa", []]
 ];
 [...$("table").children].forEach((b, i) => {
   const z = i + 1;
